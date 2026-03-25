@@ -1,0 +1,437 @@
+/* かかりつけLLMシステム - 基本スタイル */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+    line-height: 1.6;
+    color: #495057;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+main {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ダッシュボードスタイル */
+.dashboard h2 {
+    margin-bottom: 20px;
+    color: #2c5aa0;
+}
+
+.status-panel {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.status-panel div {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 4px;
+    border-left: 4px solid #2c5aa0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* フォームスタイル */
+.registration-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2c5aa0;
+    box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.2);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* ボタンスタイル */
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"],
+#start-consultation {
+    background-color: #2c5aa0;
+    color: white;
+}
+
+button[type="submit"]:hover,
+#start-consultation:hover {
+    background-color: #1e3d70;
+}
+
+button[type="button"],
+#view-patient-info {
+    background-color: #6c757d;
+    color: white;
+}
+
+button[type="button"]:hover,
+#view-patient-info:hover {
+    background-color: #545b62;
+}
+
+/* 患者情報表示用スタイル */
+.patient-details {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.info-section {
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.info-section h2 {
+    color: #2c5aa0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.medical-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.medical-item h3 {
+    color: #2c5aa0;
+    margin-bottom: 10px;
+}
+
+.medical-item p {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    border-left: 4px solid #2c5aa0;
+}
+
+/* BMIカテゴリースタイル */
+.bmi-category {
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.bmi-category.underweight {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.bmi-category.normal {
+    background-color: #e8f5e8;
+    color: #388e3c;
+}
+
+.bmi-category.overweight {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.bmi-category.obese {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+/* リスク評価スタイル */
+.risk-assessment {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+}
+
+.risk-badge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.risk-badge.low {
+    background-color: #e8f5e8;
+    color: #388e3c;
+}
+
+.risk-badge.medium {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.risk-badge.high {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.risk-badge.unknown {
+    background-color: #f5f5f5;
+    color: #666;
+}
+
+.risk-factors h3 {
+    color: #2c5aa0;
+    margin-bottom: 10px;
+}
+
+.risk-factors ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.risk-factors li {
+    background-color: #f8f9fa;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    border-left: 4px solid #ffa726;
+}
+
+/* バリデーションスタイル */
+.validation-message {
+    color: #d32f2f;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+}
+
+.required {
+    color: #d32f2f;
+}
+
+/* ボタンスタイル拡張 */
+.btn-danger {
+    background-color: #d32f2f;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #b71c1c;
+}
+
+/* ローディング・エラースタイル */
+.loading, .no-data, .error {
+    text-align: center;
+    padding: 40px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.error {
+    color: #d32f2f;
+}
+
+/* モーダルスタイル */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #2c5aa0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+    text-align: right;
+}
+
+.stats-section {
+    margin-bottom: 20px;
+}
+
+.stats-section h3 {
+    color: #2c5aa0;
+    margin-bottom: 10px;
+}
+
+.stats-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.stats-section li {
+    margin-bottom: 5px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .action-buttons,
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .medical-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .risk-assessment {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+}

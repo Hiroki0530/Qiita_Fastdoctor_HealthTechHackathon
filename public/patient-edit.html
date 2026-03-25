@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者情報編集 - かかりつけLLM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>患者情報編集</h1>
+            <p>患者情報の編集・更新</p>
+        </header>
+        
+        <main>
+            <form id="patient-edit-form" class="registration-form">
+                <div class="form-group">
+                    <label for="age">年齢 <span class="required">*</span></label>
+                    <input type="number" id="age" name="age" required min="0" max="120">
+                    <div class="validation-message" id="age-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="height">身長 (cm) <span class="required">*</span></label>
+                    <input type="number" id="height" name="height" required min="100" max="250" step="0.1">
+                    <div class="validation-message" id="height-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weight">体重 (kg) <span class="required">*</span></label>
+                    <input type="number" id="weight" name="weight" required min="20" max="200" step="0.1">
+                    <div class="validation-message" id="weight-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="medical-history">既往歴</label>
+                    <textarea id="medical-history" name="medicalHistory" rows="4" placeholder="既往歴がある場合は詳しく記入してください"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="family-history">家族歴</label>
+                    <textarea id="family-history" name="familyHistory" rows="4" placeholder="家族の病歴がある場合は記入してください"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">更新</button>
+                    <button type="button" onclick="window.location.href='patient-view.html'" class="btn-secondary">キャンセル</button>
+                    <button type="button" onclick="deletePatient()" class="btn-danger">削除</button>
+                </div>
+            </form>
+
+            <div id="loading" class="loading" style="display: none;">
+                患者情報を読み込み中...
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <h2>エラーが発生しました</h2>
+                <p id="error-message">患者情報の取得中にエラーが発生しました。</p>
+                <button onclick="location.reload()" class="btn-secondary">再読み込み</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/patient-edit.js"></script>
+</body>
+</html>

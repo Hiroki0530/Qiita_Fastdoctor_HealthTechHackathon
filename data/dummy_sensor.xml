@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartwatch_data>
+    <device_info>
+        <model>Health Watch Pro</model>
+        <serial>HW001-2025</serial>
+        <firmware>1.2.3</firmware>
+    </device_info>
+    
+    <readings>
+        <reading>
+            <timestamp>2025-08-02T10:00:00Z</timestamp>
+            <oxygen_saturation>98</oxygen_saturation>
+            <heart_rate>72</heart_rate>
+            <status>normal</status>
+        </reading>
+        
+        <reading>
+            <timestamp>2025-08-02T10:05:00Z</timestamp>
+            <oxygen_saturation>97</oxygen_saturation>
+            <heart_rate>75</heart_rate>
+            <status>normal</status>
+        </reading>
+        
+        <reading>
+            <timestamp>2025-08-02T10:10:00Z</timestamp>
+            <oxygen_saturation>96</oxygen_saturation>
+            <heart_rate>78</heart_rate>
+            <status>normal</status>
+        </reading>
+        
+        <reading>
+            <timestamp>2025-08-02T10:15:00Z</timestamp>
+            <oxygen_saturation>91</oxygen_saturation>
+            <heart_rate>85</heart_rate>
+            <status>warning</status>
+        </reading>
+        
+        <reading>
+            <timestamp>2025-08-02T10:20:00Z</timestamp>
+            <oxygen_saturation>90</oxygen_saturation>
+            <heart_rate>88</heart_rate>
+            <status>alert</status>
+        </reading>
+        
+        <reading>
+            <timestamp>2025-08-02T10:25:00Z</timestamp>
+            <oxygen_saturation>89</oxygen_saturation>
+            <heart_rate>92</heart_rate>
+            <status>alert</status>
+        </reading>
+    </readings>
+</smartwatch_data>

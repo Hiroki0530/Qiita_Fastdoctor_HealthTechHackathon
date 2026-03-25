@@ -1,0 +1,243 @@
+{
+  "session_1754144346130_7zmmtrqal": {
+    "sessionId": "session_1754144346130_7zmmtrqal",
+    "startTime": "2025-08-02T14:19:06.130Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144346200_i8f8sr77d": {
+    "sessionId": "session_1754144346200_i8f8sr77d",
+    "startTime": "2025-08-02T14:19:06.200Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144480366_ai0r8kyw4": {
+    "sessionId": "session_1754144480366_ai0r8kyw4",
+    "startTime": "2025-08-02T14:21:20.367Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144480437_wh1ks3hbj": {
+    "sessionId": "session_1754144480437_wh1ks3hbj",
+    "startTime": "2025-08-02T14:21:20.437Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144499632_amjeocfqm": {
+    "sessionId": "session_1754144499632_amjeocfqm",
+    "startTime": "2025-08-02T14:21:39.632Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144499702_9xqs5rzhn": {
+    "sessionId": "session_1754144499702_9xqs5rzhn",
+    "startTime": "2025-08-02T14:21:39.702Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144525604_40wnnxxv7": {
+    "sessionId": "session_1754144525604_40wnnxxv7",
+    "startTime": "2025-08-02T14:22:05.604Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144525669_e3iz38863": {
+    "sessionId": "session_1754144525669_e3iz38863",
+    "startTime": "2025-08-02T14:22:05.669Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144659110_nooo0z865": {
+    "sessionId": "session_1754144659110_nooo0z865",
+    "startTime": "2025-08-02T14:24:19.110Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144659191_um0wxfx86": {
+    "sessionId": "session_1754144659191_um0wxfx86",
+    "startTime": "2025-08-02T14:24:19.191Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754144659253_kqskvr6ix": {
+    "sessionId": "session_1754144659253_kqskvr6ix",
+    "startTime": "2025-08-02T14:24:19.253Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754145240251_d56zojq4n": {
+    "sessionId": "session_1754145240251_d56zojq4n",
+    "startTime": "2025-08-02T14:34:00.251Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754145240614_4tffikzyv": {
+    "sessionId": "session_1754145240614_4tffikzyv",
+    "startTime": "2025-08-02T14:34:00.614Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754145240676_sop905sa9": {
+    "sessionId": "session_1754145240676_sop905sa9",
+    "startTime": "2025-08-02T14:34:00.676Z",
+    "symptoms": [
+      "疲労感"
+    ],
+    "concernLevel": "low",
+    "patientAge": 30,
+    "relevantEvidence": [
+      "E005",
+      "E008"
+    ],
+    "messageCount": 1
+  },
+  "session_1754145809769_7zd878ax7": {
+    "sessionId": "session_1754145809769_7zd878ax7",
+    "startTime": "2025-08-02T14:43:29.769Z",
+    "symptoms": [
+      "疲労感",
+      "頭痛"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 28,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E004"
+    ],
+    "messageCount": 1
+  },
+  "session_1754146360246_8no5f28zr": {
+    "sessionId": "session_1754146360246_8no5f28zr",
+    "startTime": "2025-08-02T14:52:40.246Z",
+    "symptoms": [
+      "疲労感",
+      "血圧上昇"
+    ],
+    "concernLevel": "medium",
+    "patientAge": 28,
+    "relevantEvidence": [
+      "E005",
+      "E008",
+      "E003",
+      "E004"
+    ],
+    "messageCount": 1
+  }
+}

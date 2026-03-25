@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者情報 - かかりつけAI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>患者情報表示</h1>
+            <p>登録されている患者情報の詳細表示</p>
+        </header>
+        
+        <main>
+            <div id="loading" class="loading">
+                患者情報を読み込み中...
+            </div>
+            
+            <div id="patient-details" class="patient-details" style="display: none;">
+                <!-- 基本情報 -->
+                <section class="info-section">
+                    <h2>基本情報</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>年齢</label>
+                            <span id="patient-age">-</span>歳
+                        </div>
+                        <div class="info-item">
+                            <label>身長</label>
+                            <span id="patient-height">-</span>cm
+                        </div>
+                        <div class="info-item">
+                            <label>体重</label>
+                            <span id="patient-weight">-</span>kg
+                        </div>
+                        <div class="info-item">
+                            <label>BMI</label>
+                            <span id="patient-bmi">-</span>
+                            <span class="bmi-category" id="bmi-category">-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 医療情報 -->
+                <section class="info-section">
+                    <h2>医療情報</h2>
+                    <div class="medical-info">
+                        <div class="medical-item">
+                            <h3>既往歴</h3>
+                            <p id="medical-history">-</p>
+                        </div>
+                        <div class="medical-item">
+                            <h3>家族歴</h3>
+                            <p id="family-history">-</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 健康リスク評価 -->
+                <section class="info-section">
+                    <h2>健康リスク評価</h2>
+                    <div class="risk-assessment">
+                        <div class="risk-level">
+                            <label>リスクレベル</label>
+                            <span id="risk-level" class="risk-badge">-</span>
+                        </div>
+                        <div class="risk-factors">
+                            <h3>リスク要因</h3>
+                            <ul id="risk-factors-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 管理情報 -->
+                <section class="info-section">
+                    <h2>管理情報</h2>
+                    <div class="management-info">
+                        <div class="info-item">
+                            <label>登録日時</label>
+                            <span id="registration-date">-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- アクションボタン -->
+                <div class="action-buttons">
+                    <button onclick="editPatientInfo()" class="btn-primary">情報を編集</button>
+                    <button onclick="viewStats()" class="btn-secondary">統計情報</button>
+                    <button onclick="window.location.href='index.html'" class="btn-secondary">ダッシュボードに戻る</button>
+                </div>
+            </div>
+
+            <div id="no-data" class="no-data" style="display: none;">
+                <h2>患者情報が登録されていません</h2>
+                <p>患者情報を登録してください。</p>
+                <button onclick="window.location.href='patient-registration.html'" class="btn-primary">新規登録</button>
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <h2>エラーが発生しました</h2>
+                <p id="error-message">患者情報の取得中にエラーが発生しました。</p>
+                <button onclick="location.reload()" class="btn-secondary">再読み込み</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/patient-view.js"></script>
+</body>
+</html>

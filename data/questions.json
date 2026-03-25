@@ -1,0 +1,116 @@
+{
+  "consultation_questions": {
+    "general": [
+      {
+        "id": "q001",
+        "question": "現在、どのような症状がありますか？",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "q002", 
+        "question": "症状はいつから始まりましたか？",
+        "type": "select",
+        "options": [
+          "今日",
+          "昨日", 
+          "2-3日前",
+          "1週間前",
+          "それ以前"
+        ],
+        "required": true
+      },
+      {
+        "id": "q003",
+        "question": "痛みはありますか？",
+        "type": "select", 
+        "options": [
+          "なし",
+          "軽い痛み",
+          "中程度の痛み", 
+          "強い痛み",
+          "耐えられない痛み"
+        ],
+        "required": true
+      }
+    ],
+    "oxygen_related": [
+      {
+        "id": "q101",
+        "question": "息苦しさを感じますか？",
+        "type": "select",
+        "options": [
+          "全く感じない",
+          "少し感じる",
+          "中程度に感じる",
+          "強く感じる"
+        ],
+        "required": true
+      },
+      {
+        "id": "q102",
+        "question": "胸の痛みはありますか？",
+        "type": "select",
+        "options": [
+          "なし",
+          "軽い痛み",
+          "中程度の痛み",
+          "強い痛み"
+        ],
+        "required": true
+      },
+      {
+        "id": "q103",
+        "question": "最近、激しい運動をしましたか？",
+        "type": "select",
+        "options": [
+          "していない",
+          "軽い運動",
+          "中程度の運動",
+          "激しい運動"
+        ],
+        "required": true
+      }
+    ],
+    "face_color_related": [
+      {
+        "id": "q201",
+        "question": "体温はどのくらいですか？",
+        "type": "number",
+        "unit": "℃",
+        "min": 35.0,
+        "max": 42.0,
+        "required": true
+      },
+      {
+        "id": "q202",
+        "question": "汗をかいていますか？",
+        "type": "select",
+        "options": [
+          "かいていない",
+          "少しかいている",
+          "中程度にかいている", 
+          "大量にかいている"
+        ],
+        "required": true
+      },
+      {
+        "id": "q203",
+        "question": "頭痛はありますか？",
+        "type": "select",
+        "options": [
+          "なし",
+          "軽い頭痛",
+          "中程度の頭痛",
+          "強い頭痛"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2025-08-02",
+    "total_questions": 9
+  }
+}

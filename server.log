@@ -1,0 +1,287 @@
+[dotenv@17.2.1] injecting env (2) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[dotenv@17.2.1] injecting env (0) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+✅ かかりつけAIサーバーが起動しました
+🌐 URL: http://localhost:3000
+🌐 外部アクセス: http://0.0.0.0:3000
+⚡ 環境: development
+🔑 OpenAI APIキーが設定されています（実際のAI機能が利用可能）
+
+利用可能なエンドポイント:
+   - http://localhost:3000 (メインページ)
+   - http://localhost:3000/health (ヘルスチェック)
+   - http://localhost:3000/api/consultation/status (API状態)
+
+📋 停止するには Ctrl+C を押してください
+🎯 統合レポート生成リクエスト受信
+✅ レポート生成: OpenAI APIクライアント初期化完了
+🎯 統合レポート生成処理を開始...
+📖 OpenEvidence読み込み完了: 2722文字
+👤 患者データ読み込み完了
+- 年齢: 50歳
+- 既往歴: 頸動脈ポリープ、吐血、突発性難聴
+- 家族歴: 糖尿病,貧血
+⚠️ 感情状態データが見つかりません（オプション機能のためそのまま継続）
+🤖 統合OpenAI要約処理を開始...
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:02:28 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_1f8f9e00e600178a9d12611373658b48',
+    'x-envoy-upstream-service-time': '20',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=PjMl8uPabUd2LomwbX2WfyOskL0vN7VNfuhkpNC2dmA-1754193748-1.0.1.1-CB9YgAo5EFNgbzjGnVAgt3v40R9DWxMdpCisXxLXj0PIJ6oUk7kVFky_GuvR93g.Aj5MYxH4WQDIXYzbtYaAnlg8rBcKktSae7E_Kr9f6As; path=/; expires=Sun, 03-Aug-25 04:32:28 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=_.FheBVgxiiSurl58FQUCVQLnokZrFVnnm3GlU5ZuSE-1754193748233-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692eb6d499bd002-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_1f8f9e00e600178a9d12611373658b48',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:02:28 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_1f8f9e00e600178a9d12611373658b48',
+    'x-envoy-upstream-service-time': '20',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=PjMl8uPabUd2LomwbX2WfyOskL0vN7VNfuhkpNC2dmA-1754193748-1.0.1.1-CB9YgAo5EFNgbzjGnVAgt3v40R9DWxMdpCisXxLXj0PIJ6oUk7kVFky_GuvR93g.Aj5MYxH4WQDIXYzbtYaAnlg8rBcKktSae7E_Kr9f6As; path=/; expires=Sun, 03-Aug-25 04:32:28 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=_.FheBVgxiiSurl58FQUCVQLnokZrFVnnm3GlU5ZuSE-1754193748233-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692eb6d499bd002-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_1f8f9e00e600178a9d12611373658b48',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+🎭 統合デモモードで要約を生成
+📄 レポート保存完了: /home/usami/qiita_hackathon/data/report.md
+✅ 統合レポート生成完了
+✅ レポート生成: OpenAI APIクライアント初期化完了
+👤 患者データ読み込み完了
+- 年齢: 50歳
+- 既往歴: 頸動脈ポリープ、吐血、突発性難聴
+- 家族歴: 糖尿病,貧血
+📖 OpenEvidence読み込み完了: 2722文字
+✅ レポート生成: OpenAI APIクライアント初期化完了
+🎯 統合レポート生成リクエスト受信
+✅ レポート生成: OpenAI APIクライアント初期化完了
+🎯 統合レポート生成処理を開始...
+📖 OpenEvidence読み込み完了: 2722文字
+👤 患者データ読み込み完了
+- 年齢: 50歳
+- 既往歴: 頸動脈ポリープ、吐血、突発性難聴
+- 家族歴: 糖尿病,貧血
+⚠️ 感情状態データが見つかりません（オプション機能のためそのまま継続）
+🤖 統合OpenAI要約処理を開始...
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:02:34 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_118112c9b2524f55ab3ccd1b3676ad6b',
+    'x-envoy-upstream-service-time': '7',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=p4lz0eF4ATFQn3uBa68Ax0LoQLVmu5UNIq99pCzUSlk-1754193754-1.0.1.1-CANfuZvfY2KFSM0zi3ck16Rbzh.qrecX_Q6NMEKrBj3YJo3q1Xedfw_X2TOmdL2oEOsyJazWNbYmo5_2wu1CWuNFV871zWEcpyJmzux7A1s; path=/; expires=Sun, 03-Aug-25 04:32:34 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=nyblIS6LL_fKoAazlwHK49.XaaIg84GI7iYivDqspHY-1754193754462-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692eb945bea0077-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_118112c9b2524f55ab3ccd1b3676ad6b',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:02:34 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_118112c9b2524f55ab3ccd1b3676ad6b',
+    'x-envoy-upstream-service-time': '7',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=p4lz0eF4ATFQn3uBa68Ax0LoQLVmu5UNIq99pCzUSlk-1754193754-1.0.1.1-CANfuZvfY2KFSM0zi3ck16Rbzh.qrecX_Q6NMEKrBj3YJo3q1Xedfw_X2TOmdL2oEOsyJazWNbYmo5_2wu1CWuNFV871zWEcpyJmzux7A1s; path=/; expires=Sun, 03-Aug-25 04:32:34 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=nyblIS6LL_fKoAazlwHK49.XaaIg84GI7iYivDqspHY-1754193754462-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692eb945bea0077-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_118112c9b2524f55ab3ccd1b3676ad6b',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+🎭 統合デモモードで要約を生成
+📄 レポート保存完了: /home/usami/qiita_hackathon/data/report.md
+✅ 統合レポート生成完了
+✅ レポート生成: OpenAI APIクライアント初期化完了
+✅ レポート生成: OpenAI APIクライアント初期化完了
+🎯 統合レポート生成リクエスト受信
+✅ レポート生成: OpenAI APIクライアント初期化完了
+🎯 統合レポート生成処理を開始...
+📖 OpenEvidence読み込み完了: 2722文字
+👤 患者データ読み込み完了
+- 年齢: 50歳
+- 既往歴: 頸動脈ポリープ、吐血、突発性難聴
+- 家族歴: 糖尿病,貧血
+⚠️ 感情状態データが見つかりません（オプション機能のためそのまま継続）
+🤖 統合OpenAI要約処理を開始...
+✅ レポート生成: OpenAI APIクライアント初期化完了
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:03:23 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_c63e2b4c95aa36b8be95622a027d0827',
+    'x-envoy-upstream-service-time': '4',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=32gkAFhb178saEpgxOEJA3Xe4Wbzc7p.AU2HKO4CqbM-1754193803-1.0.1.1-tXrcoyeWXQAAn5iJzjMq8SQd65J9LBptunUkGrZJLGRhaNWxmQk_1Us_kro95KYdtr53svMI9ymQphebLHvo91doErjR94sAGovr5N00OjU; path=/; expires=Sun, 03-Aug-25 04:33:23 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=RU98HXfGJi11b00SYGI4MrExZX0tbVz1k4xaecJ5Kk4-1754193803260-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692ecc53ddb9649-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_c63e2b4c95aa36b8be95622a027d0827',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+統合OpenAI要約エラー: RateLimitError: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.
+    at APIError.generate (/home/usami/qiita_hackathon/node_modules/openai/core/error.js:63:20)
+    at OpenAI.makeStatusError (/home/usami/qiita_hackathon/node_modules/openai/client.js:159:32)
+    at OpenAI.makeRequest (/home/usami/qiita_hackathon/node_modules/openai/client.js:304:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ReportGenerator.generateUnifiedSummaryWithOpenAI (/home/usami/qiita_hackathon/src/utils/report-generator.js:1825:26)
+    at async ReportGenerator.generateUnifiedReport (/home/usami/qiita_hackathon/src/utils/report-generator.js:1712:26)
+    at async /home/usami/qiita_hackathon/src/routes/report.js:437:20 {
+  status: 429,
+  headers: Headers {
+    date: 'Sun, 03 Aug 2025 04:03:23 GMT',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '337',
+    connection: 'keep-alive',
+    vary: 'Origin',
+    'x-request-id': 'req_c63e2b4c95aa36b8be95622a027d0827',
+    'x-envoy-upstream-service-time': '4',
+    'x-envoy-decorator-operation': 'router.openai.svc.cluster.local:5004/*',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+    'cf-cache-status': 'DYNAMIC',
+    'set-cookie': '__cf_bm=32gkAFhb178saEpgxOEJA3Xe4Wbzc7p.AU2HKO4CqbM-1754193803-1.0.1.1-tXrcoyeWXQAAn5iJzjMq8SQd65J9LBptunUkGrZJLGRhaNWxmQk_1Us_kro95KYdtr53svMI9ymQphebLHvo91doErjR94sAGovr5N00OjU; path=/; expires=Sun, 03-Aug-25 04:33:23 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=RU98HXfGJi11b00SYGI4MrExZX0tbVz1k4xaecJ5Kk4-1754193803260-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None',
+    'x-content-type-options': 'nosniff',
+    server: 'cloudflare',
+    'cf-ray': '9692ecc53ddb9649-KIX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'req_c63e2b4c95aa36b8be95622a027d0827',
+  error: {
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.',
+    type: 'insufficient_quota',
+    param: null,
+    code: 'insufficient_quota'
+  },
+  code: 'insufficient_quota',
+  param: null,
+  type: 'insufficient_quota'
+}
+🎭 統合デモモードで要約を生成
+📄 レポート保存完了: /home/usami/qiita_hackathon/data/report.md
+✅ 統合レポート生成完了
+✅ レポート生成: OpenAI APIクライアント初期化完了
+✅ レポート生成: OpenAI APIクライアント初期化完了

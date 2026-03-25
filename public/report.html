@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人化医療レポート - かかりつけAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #a8dadc, #457b9d);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #adb5bd, #6c757d);
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+        
+        .status-info {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .status-item {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .status-item.good {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+        }
+        
+        .status-item.warning {
+            background: #fff8e1;
+            border: 2px solid #ff9800;
+        }
+        
+        .status-item.error {
+            background: #ffebee;
+            border: 2px solid #f44336;
+        }
+        
+        .status-item h4 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .status-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .report-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .report-content {
+            max-width: none;
+        }
+        
+        .report-content h1 {
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .report-content h2 {
+            color: #444;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .report-content h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .report-content ul, .report-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .report-content li {
+            margin-bottom: 5px;
+        }
+        
+        .report-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .report-content strong {
+            color: #333;
+        }
+        
+        .report-content code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .report-content pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .metadata {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .metadata h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .metadata p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            color: #1976d2;
+        }
+        
+        .alert-warning {
+            background: #fff8e1;
+            border: 1px solid #ff9800;
+            color: #f57c00;
+        }
+        
+        .alert-success {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            color: #388e3c;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .back-link:hover {
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+            
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">
+            ← メインページに戻る
+        </a>
+        
+        <div class="header">
+            <h1>👤 個人化医療レポート</h1>
+            <p>患者データに基づくAI個別化医療分析</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="generatePersonalizedReport()" id="personalizedBtn" style="background: linear-gradient(45deg, #ff6b6b, #ee5a24);">
+                📊 統合レポート生成
+            </button>
+            <button class="btn" onclick="loadDiseaseReport()" id="diseaseBtn" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
+                🩺 疾患考察レポート表示
+            </button>
+            <button class="btn btn-success" onclick="checkStatus()" id="statusBtn">
+                📊 状態確認
+            </button>
+            <button class="btn" onclick="downloadReport()" id="downloadBtn" style="background: linear-gradient(45deg, #27ae60, #2ecc71); display: none;">
+                💾 レポートダウンロード
+            </button>
+        </div>
+
+        <div class="status-info" id="statusInfo" style="display: none;">
+            <h3>システム状態</h3>
+            <div class="status-grid" id="statusGrid">
+                <!-- 状態情報がここに動的に挿入されます -->
+            </div>
+        </div>
+
+        <div class="report-container" id="reportContainer" style="display: none;">
+            <div class="report-content" id="reportContent">
+                <!-- レポート内容がここに表示されます -->
+            </div>
+            <div class="metadata" id="metadata" style="display: none;">
+                <h4>📋 レポート情報</h4>
+                <!-- メタデータがここに表示されます -->
+            </div>
+        </div>
+        
+        <div class="alert alert-info" id="messageArea" style="display: none;">
+            <!-- メッセージがここに表示されます -->
+        </div>
+    </div>
+
+    <script>
+        // 初期化
+        window.addEventListener('DOMContentLoaded', function() {
+            checkStatus();
+            // 疾患考察レポートがあるかチェック
+            checkDiseaseReport();
+        });
+
+        // メッセージ表示関数
+        function showMessage(message, type = 'info') {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.className = `alert alert-${type}`;
+            messageArea.textContent = message;
+            messageArea.style.display = 'block';
+            
+            // 5秒後に自動で非表示
+            setTimeout(() => {
+                messageArea.style.display = 'none';
+            }, 5000);
+        }
+
+        // ローディング状態の設定
+        function setLoading(buttonId, isLoading) {
+            const button = document.getElementById(buttonId);
+            if (isLoading) {
+                button.innerHTML = '<span class="loading"></span>処理中...';
+                button.disabled = true;
+            } else {
+                // 元のテキストに戻す
+                const originalTexts = {
+                    'personalizedBtn': '📊 統合レポート生成',
+                    'statusBtn': '📊 状態確認'
+                };
+                button.innerHTML = originalTexts[buttonId];
+                button.disabled = false;
+            }
+        }
+
+        // 統合レポート生成（メイン機能）
+        async function generatePersonalizedReport() {
+            try {
+                setLoading('personalizedBtn', true);
+                showMessage('患者データを読み込み、統合レポートを生成しています...', 'info');
+                
+                const response = await fetch('/api/report/generate-unified', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ useExpressionData: true })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('統合レポートが正常に生成されました！', 'success');
+                    
+                    // 患者情報を表示
+                    if (data.data.context) {
+                        const context = data.data.context;
+                        showMessage(`統合分析完了: 患者年齢${context.patientAge || '不明'}歳、感情状態${context.expressionStatus || 'unknown'}`, 'info');
+                    }
+                    
+                    // 生成後、自動でレポートを表示
+                    setTimeout(() => {
+                        loadUnifiedReport();
+                        // ダウンロードボタンを表示
+                        document.getElementById('downloadBtn').style.display = 'inline-flex';
+                    }, 1000);
+                } else {
+                    showMessage(`統合レポート生成エラー: ${data.error}`, 'warning');
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            } finally {
+                setLoading('personalizedBtn', false);
+            }
+        }
+
+        // 統合レポート読み込み（メイン機能）
+        async function loadUnifiedReport() {
+            try {
+                const response = await fetch('/api/report/simple-html');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayReport(data.data.markdown, data.data.metadata);
+                    // 統合レポートの識別子を設定
+                    document.getElementById('reportContainer').setAttribute('data-report-type', 'unified');
+                    // ダウンロードボタンを表示
+                    document.getElementById('downloadBtn').style.display = 'inline-flex';
+                    showMessage('統合レポートを表示しました', 'success');
+                } else {
+                    showMessage(`統合レポート読み込みエラー: ${data.error}`, 'warning');
+                    document.getElementById('reportContainer').style.display = 'none';
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            }
+        }
+
+        // 個人化レポート読み込み（互換性のため残存）
+        async function loadPersonalizedReport() {
+            try {
+                const response = await fetch('/api/report/html');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayReport(data.data.markdown, data.data.metadata);
+                    // 個人化レポートの識別子を設定
+                    document.getElementById('reportContainer').setAttribute('data-report-type', 'personalized');
+                    // ダウンロードボタンを表示
+                    document.getElementById('downloadBtn').style.display = 'inline-flex';
+                } else {
+                    // 個人化レポートがない場合、統合レポートを試す
+                    await loadUnifiedReport();
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            }
+        }
+
+        // 簡易レポート読み込み
+        async function loadSimpleReport() {
+            try {
+                const response = await fetch('/api/report/simple-html');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayReport(data.data.markdown, data.data.metadata);
+                    // 統合レポートの識別子を設定（simple-htmlはreport.mdを読み込む）
+                    document.getElementById('reportContainer').setAttribute('data-report-type', 'unified');
+                    // ダウンロードボタンを表示
+                    document.getElementById('downloadBtn').style.display = 'inline-flex';
+                    showMessage('エビデンスベースのレポートを表示しました', 'success');
+                } else {
+                    showMessage(`レポート読み込みエラー: ${data.error}`, 'warning');
+                    document.getElementById('reportContainer').style.display = 'none';
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            }
+        }
+
+        // システム状態確認
+        async function checkStatus() {
+            try {
+                setLoading('statusBtn', true);
+                
+                const response = await fetch('/api/report/status');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayStatus(data.data);
+                    showMessage('システム状態を確認しました', 'success');
+                } else {
+                    showMessage(`状態確認エラー: ${data.error}`, 'warning');
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            } finally {
+                setLoading('statusBtn', false);
+            }
+        }
+
+        // レポート表示
+        function displayReport(markdown, metadata) {
+            const reportContainer = document.getElementById('reportContainer');
+            const reportContent = document.getElementById('reportContent');
+            const metadataDiv = document.getElementById('metadata');
+            
+            // Markdownを簡易的にHTMLに変換
+            const html = convertMarkdownToHTML(markdown);
+            reportContent.innerHTML = html;
+            
+            // メタデータ表示
+            if (metadata) {
+                metadataDiv.innerHTML = `
+                    <h4>📋 個人化レポート情報 <span style="background: #ff6b6b; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">👤 個人化</span></h4>
+                    <p><strong>ファイルサイズ:</strong> ${Math.round(metadata.size / 1024)} KB</p>
+                    <p><strong>最終更新:</strong> ${new Date(metadata.lastModified).toLocaleString('ja-JP')}</p>
+                    <p><strong>作成日時:</strong> ${new Date(metadata.created).toLocaleString('ja-JP')}</p>
+                    <p><strong>レポートタイプ:</strong> 患者情報を考慮した個人化分析</p>
+                `;
+                metadataDiv.style.display = 'block';
+            }
+            
+            reportContainer.style.display = 'block';
+        }
+
+        // システム状態表示
+        function displayStatus(status) {
+            const statusInfo = document.getElementById('statusInfo');
+            const statusGrid = document.getElementById('statusGrid');
+            
+            const items = [
+                {
+                    title: '個人化レポート',
+                    value: status.personalizedReportExists ? '生成済み' : '未生成',
+                    status: status.personalizedReportExists ? 'good' : 'warning'
+                },
+                {
+                    title: '患者データ',
+                    value: status.patientDataAvailable ? '登録済み' : '未登録',
+                    status: status.patientDataAvailable ? 'good' : 'error'
+                },
+                {
+                    title: 'エビデンスファイル',
+                    value: status.evidenceStatus === 'available' ? '利用可能' : '利用不可',
+                    status: status.evidenceStatus === 'available' ? 'good' : 'error'
+                },
+                {
+                    title: 'OpenAI API',
+                    value: status.apiAvailable ? '利用可能' : 'デモモード',
+                    status: status.apiAvailable ? 'good' : 'warning'
+                },
+                {
+                    title: '生成方法',
+                    value: status.generationMethod === 'openai' ? 'AI生成' : 'ルールベース',
+                    status: status.generationMethod === 'openai' ? 'good' : 'warning'
+                }
+            ];
+            
+            statusGrid.innerHTML = items.map(item => `
+                <div class="status-item ${item.status}">
+                    <h4>${item.title}</h4>
+                    <p>${item.value}</p>
+                </div>
+            `).join('');
+            
+            statusInfo.style.display = 'block';
+        }
+
+        // 簡易Markdown to HTML変換
+        function convertMarkdownToHTML(markdown) {
+            let html = markdown;
+            
+            // HTMLコメントを除去
+            html = html.replace(/<!--[\s\S]*?-->/g, '');
+            
+            // 見出し
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            
+            // 太字
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // リスト
+            html = html.replace(/^\d+\. (.*$)/gim, '<li>$1</li>');
+            html = html.replace(/^- (.*$)/gim, '<li>$1</li>');
+            
+            // リストをul/olで囲む（簡易的）
+            html = html.replace(/(<li>.*<\/li>)/gs, (match) => {
+                if (match.includes('1. ')) {
+                    return '<ol>' + match + '</ol>';
+                } else {
+                    return '<ul>' + match + '</ul>';
+                }
+            });
+            
+            // 段落
+            html = html.replace(/\n\n/g, '</p><p>');
+            html = '<p>' + html + '</p>';
+            
+            // 空の段落を削除
+            html = html.replace(/<p><\/p>/g, '');
+            html = html.replace(/<p>\s*<\/p>/g, '');
+            
+            return html;
+        }
+
+        // 疾患考察レポートの存在確認
+        async function checkDiseaseReport() {
+            try {
+                const response = await fetch('/api/report/disease');
+                const data = await response.json();
+                
+                if (data.success) {
+                    // 疾患考察レポートが存在する場合
+                    document.getElementById('diseaseBtn').style.display = 'inline-flex';
+                    showMessage('疾患考察レポートが利用可能です', 'success');
+                }
+                
+            } catch (error) {
+                // レポートが存在しない場合（正常な状態）
+                console.log('疾患考察レポートはまだ生成されていません');
+            }
+        }
+
+        // 疾患考察レポート読み込み
+        async function loadDiseaseReport() {
+            try {
+                setLoading('diseaseBtn', true);
+                showMessage('疾患考察レポートを読み込み中...', 'info');
+                
+                const response = await fetch('/api/report/disease-html');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayReport(data.data.markdown, data.data.metadata);
+                    // 疾患考察レポートの識別子を設定
+                    document.getElementById('reportContainer').setAttribute('data-report-type', 'disease');
+                    showMessage('疾患考察レポートを表示しました', 'success');
+                    
+                    // ダウンロードボタンを表示
+                    document.getElementById('downloadBtn').style.display = 'inline-flex';
+                } else {
+                    showMessage(`疾患考察レポート読み込みエラー: ${data.error}`, 'warning');
+                    document.getElementById('reportContainer').style.display = 'none';
+                }
+                
+            } catch (error) {
+                showMessage(`エラー: ${error.message}`, 'warning');
+            } finally {
+                setLoading('diseaseBtn', false);
+            }
+        }
+
+        // レポートダウンロード機能
+        async function downloadReport() {
+            try {
+                // 現在表示されているレポートの種類を判定
+                const reportContainer = document.getElementById('reportContainer');
+                const reportType = reportContainer.getAttribute('data-report-type');
+                const metadataDiv = document.getElementById('metadata');
+                const isDiseaseReport = metadataDiv.innerHTML.includes('疾患考察') || 
+                                      document.getElementById('reportContent').innerHTML.includes('疾患考察レポート');
+                
+                let endpoint = '/api/report/simple-html';
+                let filename = 'unified-medical-report.md';
+                
+                if (isDiseaseReport) {
+                    endpoint = '/api/report/disease-html';
+                    filename = 'disease-analysis-report.md';
+                } else if (reportType === 'unified') {
+                    // 統合レポート（メイン）- report.mdの内容
+                    endpoint = '/api/report/simple-html';
+                    filename = 'unified-medical-report.md';
+                } else if (metadataDiv.innerHTML.includes('個人化')) {
+                    endpoint = '/api/report/html';
+                    filename = 'personalized-medical-report.md';
+                } else {
+                    // デフォルトは統合レポート（report.md）
+                    endpoint = '/api/report/simple-html';
+                    filename = 'unified-medical-report.md';
+                }
+                
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Markdownファイルとしてダウンロード
+                    const blob = new Blob([data.data.markdown], { type: 'text/markdown' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    
+                    showMessage(`レポートをダウンロードしました: ${filename}`, 'success');
+                } else {
+                    showMessage('ダウンロード用のレポート取得に失敗しました', 'warning');
+                }
+                
+            } catch (error) {
+                showMessage(`ダウンロードエラー: ${error.message}`, 'warning');
+            }
+        }
+
+        // ローディング状態の設定（更新版）
+        function setLoading(buttonId, isLoading) {
+            const button = document.getElementById(buttonId);
+            if (isLoading) {
+                button.innerHTML = '<span class="loading"></span>処理中...';
+                button.disabled = true;
+            } else {
+                // 元のテキストに戻す
+                const originalTexts = {
+                    'personalizedBtn': '📊 統合レポート生成',
+                    'diseaseBtn': '🩺 疾患考察レポート表示',
+                    'statusBtn': '📊 状態確認',
+                    'downloadBtn': '💾 レポートダウンロード'
+                };
+                button.innerHTML = originalTexts[buttonId];
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

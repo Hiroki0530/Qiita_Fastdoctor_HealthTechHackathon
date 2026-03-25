@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感情モニタリング - かかりつけAI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .camera-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+            border: 3px solid #a8dadc;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            min-height: 400px;
+        }
+        
+        .status-display {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .label-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #a8dadc, #457b9d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .back-link {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link:hover {
+            opacity: 0.8;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">← メインページに戻る</a>
+    
+    <div class="container">
+        <h1>感情モニタリングシステム</h1>
+        
+        <div class="info-box">
+            <h3>使用方法</h3>
+            <ul>
+                <li>「カメラを起動」ボタンをクリックしてください</li>
+                <li>カメラへのアクセスを許可してください</li>
+                <li>システムがリアルタイムであなたの状態を分析します</li>
+                <li>状態はカメラ映像の下に表示されます</li>
+            </ul>
+        </div>
+        
+        <div id="webcam-container" class="camera-container"></div>
+        
+        <div class="status-display" id="statusDisplay">
+            <div class="label-display" id="label-container">状態：カメラの起動待機中...</div>
+        </div>
+        
+        <div class="controls">
+            <button type="button" onclick="init()" id="startBtn">カメラを起動</button>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const URL = "./teachable_machine_model/";
+
+        let model, webcam, labelContainer, maxPredictions;
+        let class2StartTime = null;
+
+        async function init() {
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('label-container').innerHTML = "状態：モデルを読み込んでいます...";
+
+            const modelURL = URL + "model.json";
+            const metadataURL = URL + "metadata.json";
+
+            model = await tmImage.load(modelURL, metadataURL);
+            maxPredictions = model.getTotalClasses();
+
+            const flip = true;
+            webcam = new tmImage.Webcam(400, 400, flip);
+            await webcam.setup();
+            await webcam.play();
+            window.requestAnimationFrame(loop);
+
+            document.getElementById("webcam-container").innerHTML = '';
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+            labelContainer = document.getElementById("label-container");
+            labelContainer.innerHTML = "状態：検出中...";
+        }
+
+        async function loop() {
+            webcam.update();
+            await predict();
+            window.requestAnimationFrame(loop);
+        }
+
+        async function predict() {
+            const prediction = await model.predict(webcam.canvas);
+            let highestProb = 0.0;
+            let bestClass = "";
+            for (let i = 0; i < maxPredictions; i++) {
+                if (prediction[i].probability > highestProb) {
+                    highestProb = prediction[i].probability;
+                    bestClass = prediction[i].className;
+                }
+            }
+
+            let status = "";
+            switch (bestClass) {
+                case "Class 1":
+                    status = "体調○";
+                    class2StartTime = null; // Reset timer
+                    break;
+                case "Class 2":
+                    status = "体調△";
+                    if (class2StartTime === null) {
+                        class2StartTime = Date.now();
+                    }
+                    break;
+                case "Class 3":
+                    status = "人物なし";
+                    class2StartTime = null; // Reset timer
+                    break;
+                default:
+                    status = "検出中...";
+                    class2StartTime = null; // Reset timer
+            }
+            
+            if (labelContainer) {
+                labelContainer.innerHTML = "状態：" + status;
+            }
+
+            if (class2StartTime !== null && Date.now() - class2StartTime >= 2000) {
+                window.location.href = 'report.html';
+            }
+        }
+    </script>
+</body>
+</html>
